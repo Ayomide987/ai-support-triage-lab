@@ -1,0 +1,1 @@
+{"description":"Rule-based + TF-IDF support inbox triage lab (synthetic data, not an LLM). Zero dependencies.","engines":{"node":">=18"},"name":"ai-support-triage-lab","private":true,"scripts":{"start":"node server.js","test":"node test/run-tests.js"},"version":"1.0.0"}

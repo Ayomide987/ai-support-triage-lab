@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Support Triage Lab — Ayomide Titus Alonge</title>
+<meta name="description" content="Rule-based + TF-IDF support inbox triage lab with honest evaluation. Synthetic tickets only; not an LLM.">
+<link rel="stylesheet" href="/public/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to inbox</a>
+<header>
+  <p class="eyebrow">LAB · AUTOMATION &amp; DATA · SYNTHETIC TICKETS</p>
+  <h1>AI Support Triage Lab</h1>
+  <p class="sub">Intent classification, urgency, SLA timers, duplicate detection and suggested replies — built with a transparent <strong>rule-based + TF-IDF centroid</strong> classifier. <strong>Not an LLM.</strong> Low-confidence and sensitive tickets always route to a human; replies are suggested, never auto-sent.</p>
+  <div id="metrics" class="metrics" aria-label="Evaluation summary"></div>
+</header>
+<main id="main">
+  <section aria-labelledby="inbox-h">
+    <h2 id="inbox-h">Synthetic inbox, triaged</h2>
+    <div class="layout">
+      <div id="tickets" class="tickets" role="list"></div>
+      <article id="detail" class="detail" aria-live="polite"></article>
+    </div>
+  </section>
+  <section aria-labelledby="try-h">
+    <h2 id="try-h">Try your own ticket</h2>
+    <label>Subject <input id="try-subject" type="text" placeholder="e.g. Charged twice"></label>
+    <label>Message <textarea id="try-body" rows="3" placeholder="Write a support message…"></textarea></label>
+    <button id="try-btn" type="button">Triage it</button>
+    <pre id="try-out" aria-live="polite"></pre>
+  </section>
+  <section aria-labelledby="eval-h">
+    <h2 id="eval-h">Held-out evaluation (60 synthetic tickets)</h2>
+    <p>Training and evaluation sets are separate. Errors are shown, not hidden — most fall below the human-review confidence floor, which is the point of the routing design.</p>
+    <div id="eval"></div>
+  </section>
+</main>
+<footer>Built by Ayomide Titus Alonge, Ibadan · Lab project — synthetic data, no real customers, no LLM claimed.</footer>
+<script src="/src/data.js"></script>
+<script src="/src/core.js"></script>
+<script src="/public/app.js"></script>
+</body>
+</html>
